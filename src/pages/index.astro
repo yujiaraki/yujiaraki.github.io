@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <div class="page">
+    <div class="line-top"></div>
+    <div class="line-bottom"></div>
+
+    <div class="inner">
+      <p class="eyebrow">yuji araki</p>
+
+      <h1 class="title">
+        Hi, I'm Yuji.<br /><em>More coming soon.</em>
+      </h1>
+
+      <div class="divider"></div>
+
+      <p class="description">
+        This site is a work in progress.<br />
+        Writing, projects, and other things will appear here eventually.
+      </p>
+
+      <div class="status-row">
+        <div class="dot"></div>
+        <span>under construction</span>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .line-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #333 30%, #333 70%, transparent);
+  }
+
+  .line-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #222 30%, #222 70%, transparent);
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  .title {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: #e8e8e6;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .title em {
+    font-style: italic;
+    color: #aaa;
+  }
+
+  .divider {
+    width: 32px;
+    height: 1px;
+    background: #2a2a2a;
+  }
+
+  .description {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.7;
+    font-family: sans-serif;
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-family: monospace;
+    color: #3a3a3a;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2a2a2a;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; background: #4a4a4a; }
+  }
+
+  @media (max-width: 480px) {
+    .title {
+      font-size: 32px;
+    }
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="404 — Yuji Araki" description="Page not found.">
+  <div class="page">
+    <div class="line-top"></div>
+    <div class="line-bottom"></div>
+
+    <div class="inner">
+      <p class="eyebrow">404</p>
+
+      <h1 class="title">
+        Nothing<br /><em>here.</em>
+      </h1>
+
+      <div class="divider"></div>
+
+      <p class="description">
+        This page doesn't exist.<br />
+        <a href="/" class="home-link">Go back home</a>
+      </p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .line-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #333 30%, #333 70%, transparent);
+  }
+
+  .line-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #222 30%, #222 70%, transparent);
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  .title {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: #e8e8e6;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .title em {
+    font-style: italic;
+    color: #aaa;
+  }
+
+  .divider {
+    width: 32px;
+    height: 1px;
+    background: #2a2a2a;
+  }
+
+  .description {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.7;
+    font-family: sans-serif;
+  }
+
+  .home-link {
+    color: #888;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .home-link:hover {
+    color: #e8e8e6;
+  }
+
+  @media (max-width: 480px) {
+    .title {
+      font-size: 32px;
+    }
+  }
+</style>

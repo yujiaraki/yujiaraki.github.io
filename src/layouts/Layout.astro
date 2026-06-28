@@ -1,0 +1,76 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Yuji Araki',
+  description = 'Personal site of Yuji Araki. More coming soon.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+    <footer>
+      <span>© 2026 Yuji Araki</span>
+      <span class="sep">·</span>
+      <a href="https://x.com/yujiaraki" class="link" target="_blank" rel="noopener">X</a>
+      <span class="sep">·</span>
+      <a href="https://linkedin.com/in/yujiaraki" class="link" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="sep">·</span>
+      <a href="https://bsky.app/profile/yujiaraki.bsky.social" class="link" target="_blank" rel="noopener">Bluesky</a>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #0a0a0a;
+  }
+</style>
+
+<style>
+  footer {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 11px;
+    font-family: monospace;
+    color: #3a3a3a;
+    letter-spacing: 0.08em;
+  }
+
+  .sep {
+    color: #2a2a2a;
+  }
+
+  .link {
+    color: #3a3a3a;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .link:hover {
+    color: #888;
+  }
+</style>
